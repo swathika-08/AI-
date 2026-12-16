@@ -22,9 +22,9 @@ class Library:
 
 book=input("Enter the book name:")
 author=input("Enter the author name:")
-copies=int(input("Enter the available copies:"))
+available_copies=int(input("Enter the available copies:"))
 
-b=Library(book,author,copies)
+b=Library(book,author,available_copies)
 
 c='Y'
 while c=='Y':
