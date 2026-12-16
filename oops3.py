@@ -16,7 +16,7 @@ class UPI(Payment):
     total=amount+charge
     print("UPI Payment")
     print("Transaction charge:",charge)
-    print("Final payment amount:",total)
+    print("Final payment:",total)
 
 
 class CreditCard(Payment):
@@ -25,7 +25,7 @@ class CreditCard(Payment):
     total=amount+charge
     print("Credit Card Payment")
     print("Transaction charge:",charge)
-    print("Final payment amount:",total)
+    print("Final payment:",total)
 
 
 class NetBanking(Payment):
@@ -33,23 +33,18 @@ class NetBanking(Payment):
     total=amount
     print("Net Banking Payment")
     print("Transaction charge: 0")
-    print("Final payment amount:",total)
+    print("Final payment:",total)
 
 
 amount=int(input("Enter the payment amount:"))
-
-u=UPI()
-c=CreditCard()
-n=NetBanking()
-
 a=input("Enter U for UPI, C for Credit Card and N for Net Banking:").upper()
 
 if a=='U':
-  s=u
+  s=UPI()
 elif a=='C':
-  s=c
+  s=CreditCard()
 elif a=='N':
-  s=n
+  s=NetBanking()
 else:
   s=False
   print("Invalid Input")
