@@ -32,4 +32,16 @@ INSERT INTO StudentDetails VALUES(101,"kavitha",1);
 INSERT INTO StudentDetails VALUES(104,"Kavitha",4);
 /* The error is that we cannot update the values of the foreign key */
 SELECT Department,AVG(Marks) FROM students GROUP BY Department HAVING AVG(Marks)>80;
-
+SELECT Department,AVG(Marks) FROM students GROUP BY Department HAVING AVG(Marks)>80;
+SELECT COUNT(DISTINCT Age) FROM students;
+SELECT Name,Department,Marks FROM students ORDER BY Marks DESC LIMIT 2;
+SELECT Department,Age,COUNT(*) FROM students GROUP BY Department,Age;
+SELECT Department,SUM(Marks),COUNT(*) FROM students GROUP BY Department HAVING SUM(Marks)>170 AND COUNT(*)>=2;
+SELECT AVG(Marks) FROM students WHERE Department IN ("CSE","ECE");
+SELECT Department,SUM(Marks) FROM students WHERE Marks>=85 GROUP BY Department;
+SELECT Department,AVG(Marks) FROM students GROUP BY Department ORDER BY AVG(Marks) DESC LIMIT 1;
+CREATE TABLE Courses (CourseID INT PRIMARY KEY,CourseName VARCHAR(50));
+DESC StudentCourses;
+SELECT * FROM StudentCourses;
+INSERT INTO StudentCourses VALUES(1001,101,1);
+/* This results in an error as the  CourseID 1 does not exist in the Courses table. */
