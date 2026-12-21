@@ -33,19 +33,19 @@ position=input("Enter d for developer, m for manager, i for intern:").upper()
 if position=='D':
   a=input("Enter Developer name:")
   b=int(input("Enter basic salary:"))
-  d=Developer(a,b)
+  s=Developer(a,b)
 elif position=='M':
   a=input("Enter Manager name:")
   b=int(input("Enter basic salary:"))
-  m=Manager(a,b)
+  s=Manager(a,b)
 elif position=='I':
   a=input("Enter Intern name:")
   b=int(input("Enter basic salary:"))
-  i=Intern(a,b)
+  s=Intern(a,b)
 else:
   print("Invalid Input")
 
-employees=[d,m,i]
-c='Y'
+employees=[s]
+print(employees)
 for emp in employees:
   emp.calculate_salary()
