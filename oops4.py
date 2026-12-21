@@ -28,9 +28,9 @@ class ElectricCar(car):
         print(self.battery_capacity)
 
 no_of_days=int(input("Enter the number of days:"))
-rent_per_day=int(input("Enter the rent:"))
+rent_per_day=int(input("Enter the rent per day:"))
 vehicle_number=input("Enter the vehicle number:")
-number_of_seats=int(input("Enter the number:"))
+number_of_seats=int(input("Enter the number of seats:"))
 battery_capacity=int(input("Enter the battery capacity:"))
 
 e=ElectricCar(rent_per_day,vehicle_number,no_of_days,number_of_seats,battery_capacity)
