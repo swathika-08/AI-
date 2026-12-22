@@ -195,61 +195,7 @@ def payment_history():
     if payment_found == False:
         print("No payment history found for this consumer.")
 
-def unpaid_bills():
-    unpaid_found = False
-    with open("bills.txt", "r") as f:
-        bills = f.readlines()
-    with open("payments.txt", "r") as f:
-        payments = f.readlines()
-    for i in bills:
-        b = i.strip().split('|')
-        paid = False
-        for j in payments:
-            p = j.strip().split('|')
-            if b[0] == p[0] and b[1].lower() == p[1].lower():
-                paid = True
-                break
-        if paid == False:
-            unpaid_found = True
-            print("\n----- UNPAID BILL -----")
-            print("Consumer ID:", b[0])
-            print("Billing Month:", b[1])
-            print("Units Consumed:", b[2])
-            print("Total Amount:", b[5])
-            print("Payment Status: Unpaid")
-            print("-----------------------")
-    if unpaid_found == False:
-        print("No unpaid bills found.")
-
-
-def overdue_bills():
-    today = input("Enter today's date (YYYYMMDD):")
-    overdue_found = False
-    with open("bills.txt", "r") as f:
-        bills = f.readlines()
-    with open("payments.txt", "r") as f:
-        payments = f.readlines()
-    for i in bills:
-        b = i.strip().split('|')
-        paid = False
-        for j in payments:
-            p = j.strip().split('|')
-            if b[0] == p[0] and b[1].lower() == p[1].lower():
-                paid = True
-                break
-        if paid == False:
-            due_date = int(b[6])
-            if today > due_date:
-                overdue_found = True
-                print("\n----- OVERDUE BILL -----")
-                print("Consumer ID:", b[0])
-                print("Billing Month:", b[1])
-                print("Total Amount:", b[5])
-                print("Due Date:", b[6])
-                print("Payment Status: Overdue")
-                print("------------------------")
-    if overdue_found == False:
-        print("No overdue bills found.")   
+   
 
 def record_reading():
     consumer_ID = input("Enter Consumer ID:")
@@ -277,9 +223,7 @@ while True:
     print("4. View Bills")
     print("5. Make Payment")
     print("6. Payment History")
-    print("7. Unpaid Bills")
-    print("8. Overdue Bills")
-    print("9. Exit")
+    print("0. Exit")
     choice = input("Enter your choice:")
     if choice == "1":
         consumer_ID=input("Enter the consumer ID:")
@@ -305,11 +249,7 @@ while True:
         make_payment()
     elif choice == "6":
         payment_history()
-    elif choice == "7":
-        unpaid_bills()
-    elif choice == "8":
-        overdue_bills()
-    elif choice == "9":
+    elif choice == "0":
         print("Thank you for using Electricity Billing Management System!")
         break
     else:
