@@ -30,14 +30,15 @@ class CommercialConsumer(Consumer):
             elif units <= 200:
                 amount = (100 * 5) + ((units - 100) * 7)
             else:
-                amount = (100 * 5) + (100 * 7) + ((units - 200) * 10)
+                amount = (100 * 5) + (100 * 7) + ((units - 200) * 9)
             return amount
 
 def register(c,Ctype):
     with open("consumers.txt","a") as f:
-        f.write(c.consumer_ID + '|' + c.name + '|' + c.address + '|' + Ctype + '|' + c.meter_no)
-        f.write("\n")
-        print("Registered Successfully")
+        if not(checking(c,consumer_ID)):
+            f.write(c.consumer_ID + '|' + c.name + '|' + c.address + '|' + Ctype + '|' + c.meter_no)
+            f.write("\n")
+            print("Registered Successfully")
 
 def checking(c,consumer_ID):
     with open("consumers.txt","r") as f:
@@ -103,7 +104,6 @@ def generate_bill():
         print("No meter reading found for this consumer and month.")
         return
         
-    
     energy_charge = c.tariff(units)
     fixed_charge = 100
     total_amount = energy_charge + fixed_charge
