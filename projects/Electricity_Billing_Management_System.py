@@ -11,7 +11,7 @@ class Consumer:
         print("Meter Number:",self.meter_no)
 
     def tariff(self,units):
-        print(self.meter_no)
+        pass
 
 class DomesticConsumer(Consumer):
     def tariff(self,units):
@@ -37,6 +37,7 @@ def register(c,Ctype):
     with open("consumers.txt","a") as f:
         f.write(c.consumer_ID + '|' + c.name + '|' + c.address + '|' + Ctype + '|' + c.meter_no)
         f.write("\n")
+        print("Registered Successfully")
 
 def checking(c,consumer_ID):
     with open("consumers.txt","r") as f:
@@ -58,12 +59,13 @@ def record(c):
             with open("readings.txt","a") as f1:
                 f1.write(c.consumer_ID + '|' + billing_month + '|' + str(previous_reading) + '|' + str(current_reading) + '|' + str(units))
                 f1.write("\n")
+                print("Reading recorded successfully")
         else:
             print("Invalid Reading as previous reading is more than current reading")
     else:
         print("The consumer ID does not exists")
 
-def generate_bill(c):
+def generate_bill():
     C_ID=input("Enter the consumer ID to be searched:")
     due_date=input("Enter the date (YYYY/MM/DD):")
     consumer_found=False
@@ -119,7 +121,7 @@ def generate_bill(c):
     with open("bills.txt", "a") as f:
         f.write(C_ID + "|" + month + "|" + str(units) + "|" +
                 str(energy_charge) + "|" + str(fixed_charge) + "|" +
-                str(total_amount) + due_date)
+                str(total_amount) + "|" + due_date)
         f.write("\n")
 
     print("Bill generated successfully!")
@@ -155,7 +157,7 @@ def make_payment():
             d = i.strip().split('|')
             if d[0] == C_ID and d[1].lower() == month.lower():
                 bill_found = True
-                total_amount = float(d[5])
+                total_amount = (d[5])
                 break
     if bill_found == False:
         print("No bill found for this consumer and month.")
@@ -221,7 +223,7 @@ def unpaid_bills():
 
 
 def overdue_bills():
-    today = int(input("Enter today's date (YYYYMMDD):"))
+    today = input("Enter today's date (YYYYMMDD):")
     overdue_found = False
     with open("bills.txt", "r") as f:
         bills = f.readlines()
