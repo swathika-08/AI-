@@ -1,0 +1,3 @@
+C101|Swathika|Tree street|domestic|M101
+C102|Thanusri|window street|commercial|M102
+C103|Leenasri|Chair street|domestic|M103
