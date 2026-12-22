@@ -1,1 +1,1 @@
-C101|swathika|tree street|domestic|M101
+C105|kavya|Table Street|commercial|M105
